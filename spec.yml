@@ -1,0 +1,135 @@
+project_name: "PROJECT_NAME_HERE"
+project_summary: "Short one-line summary of what this app does."
+
+business_goal: >
+  Brief description of the business problem and the main objective of the MVP.
+
+stack:
+  frontend: "Next.js (App Router, TypeScript, React)"
+  backend: "Next.js API routes"
+  database: "Supabase (PostgreSQL)"
+  hosting: "Vercel"
+  auth:
+    enabled: true            # true / false
+    provider: "Supabase email/password"  # or "none" if public, or other
+
+users:
+  # Define each user type / role with their permissions
+  - name: "ROLE_NAME_1"
+    description: "Short description of what this role does."
+    permissions:
+      - "PERMISSION_KEY_1"
+      - "PERMISSION_KEY_2"
+
+  - name: "ROLE_NAME_2"
+    description: "Short description of what this role does."
+    permissions:
+      - "PERMISSION_KEY_1"
+      - "PERMISSION_KEY_3"
+
+entities:
+  # Define each main data entity (database tables)
+  # Field types: string, text, integer, float, boolean, datetime, date, time, enum: [A, B, C], uuid, json
+  # Relations: one-to-many (has_many), many-to-one (belongs_to), many-to-many (has_and_belongs_to_many)
+  - name: "ENTITY_NAME_1"
+    description: "What this entity represents in the business."
+    fields:
+      - { name: "id", type: "uuid", required: true, primary_key: true }
+      - { name: "FIELD_NAME_1", type: "string", required: true }
+      - { name: "FIELD_NAME_2", type: "text", required: false }
+      - { name: "created_at", type: "datetime", required: true }
+      - { name: "updated_at", type: "datetime", required: true }
+    relations:
+      # Optional: define relationships with other entities
+      # - { type: "has_many", entity: "ENTITY_NAME_2", foreign_key: "entity_name_1_id" }
+      # - { type: "belongs_to", entity: "ENTITY_NAME_3", foreign_key: "entity_name_3_id" }
+
+  - name: "ENTITY_NAME_2"
+    description: "Another entity."
+    fields:
+      - { name: "id", type: "uuid", required: true, primary_key: true }
+      - { name: "FIELD_NAME_1", type: "integer", required: true }
+      - { name: "created_at", type: "datetime", required: true }
+      - { name: "updated_at", type: "datetime", required: true }
+    relations:
+      # Optional relationships
+
+pages:
+  # Define each page/screen of the app
+  - name: "PAGE_NAME_1"
+    path: "/path-example"
+    purpose: "What this page is used for."
+    for_roles: ["ROLE_NAME_1", "ROLE_NAME_2"]
+    features:
+      - "Feature 1 on this page."
+      - "Feature 2 on this page."
+
+  - name: "PAGE_NAME_2"
+    path: "/another-path/[id]"
+    purpose: "What this page is used for."
+    for_roles: ["ROLE_NAME_1"]
+    features:
+      - "Feature 1 on this page."
+
+integrations:
+  # External services, APIs, or third-party tools required
+  # - name: "SERVICE_NAME"
+  #   type: "payment"  # payment, email, sms, analytics, storage, etc.
+  #   provider: "Stripe"  # e.g., Stripe, SendGrid, Twilio, etc.
+  #   required: true
+  #   description: "What this integration is used for."
+  #   features:
+  #     - "Specific feature or capability needed"
+
+notifications:
+  # Define notification types and triggers
+  # - type: "email"  # email, sms, in_app, push
+  #   triggers: ["user_signup", "order_placed", "password_reset"]
+  #   required: true
+  #   description: "When and why this notification is sent."
+
+workflows:
+  # Define key business workflows or user journeys
+  # - name: "WORKFLOW_NAME"
+  #   description: "What this workflow accomplishes."
+  #   steps:
+  #     - "Step 1 description"
+  #     - "Step 2 description"
+  #     - "Step 3 description"
+  #   for_roles: ["ROLE_NAME_1"]
+
+business_rules:
+  # Concrete rules that must be enforced in code
+  - "RULE_EXAMPLE_1: e.g. Users can only see their own records."
+  - "RULE_EXAMPLE_2: e.g. Admins can edit all records."
+
+non_functional_requirements:
+  # Constraints that are not purely functional
+  - "Responsive design for desktop and mobile."
+  - "Language: English."
+  - "MVP must be deployable to Vercel without major changes."
+  - "Use simple, widely used libraries; avoid exotic dependencies."
+  # Add more as needed: performance, security, accessibility, browser support, etc.
+
+success_criteria:
+  # Define how MVP success will be measured
+  # - "Metric or KPI to measure MVP success"
+  # - "Example: 100 active users in first month"
+  # - "Example: 80% user satisfaction score"
+
+mvp_scope:
+  include:
+    - "LIST HERE the key features that MUST be in the MVP."
+    - "Example: basic authentication and role management."
+    - "Example: create, list, view and update main entity."
+
+  exclude:
+    - "LIST HERE what is explicitly out of scope for this MVP."
+    - "Example: file uploads."
+    - "Example: advanced reporting."
+
+open_questions:
+  # Questions to be clarified with the client before development starts
+  # Format: "QUESTION: Description or clarification needed"
+  - "QUESTION_EXAMPLE_1: Do we need email notifications?"
+  - "QUESTION_EXAMPLE_2: Do we need password reset in the MVP?"
